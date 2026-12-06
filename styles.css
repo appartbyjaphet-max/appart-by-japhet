@@ -15,9 +15,27 @@
 /* Logo officiel */
 .brand-logo{width:43px;height:43px;flex:0 0 43px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 2px 11px rgba(0,0,0,.18)}
 .brand-footer .brand-logo{box-shadow:none}
+
+/* Cartes services : le lien ne chevauche plus le texte */
 .service-card{display:flex;flex-direction:column;align-items:flex-start}
 .service-card p{margin-bottom:24px}
 .service-card .card-link{position:static;margin-top:auto}
-.service-card{display:flex;flex-direction:column;align-items:flex-start}
-.service-card p{margin-bottom:24px}
-.service-card .card-link{position:static;margin-top:auto}
+
+/* Logo dans la fenêtre de discussion */
+.chat-logo{width:56px;height:56px;margin-bottom:17px;border-radius:50%;object-fit:cover;background:#fff}
+
+/* Vidéo d'accueil : fenêtre ouverte par « Voir l'appartement » */
+.hero-video-teaser{display:none}
+.video-dialog{width:min(340px,calc(100% - 32px));padding:18px;color:#fff;background:#081f1a}
+.video-dialog-title{margin:0 28px 10px 0;color:var(--gold-pale);font-family:var(--mono);font-size:9px;letter-spacing:1.2px}
+.video-dialog .dialog-close{color:#fff}
+.video-dialog .short-frame{width:100%}
+
+/* Galerie photos */
+.gallery-track{position:absolute;z-index:0;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gallery-track::-webkit-scrollbar{display:none}
+.gallery-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;cursor:zoom-in;transition:none}
+.listing:hover .gallery-track img{transform:none}
+.listing[data-gallery] .listing-shade,.listing[data-gallery] .listing-tag,.listing[data-gallery] .listing-info,.listing[data-gallery] .listing-info-dark{pointer-events:none}
+.listing[data-gallery] .round-action{z-index:3}
+.gallery-nav{position:absolute;z-index:3;top:50%;display:grid;place-items:center;width:38px;height:38px;margin-top:-19px;padding:0 0 

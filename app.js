@@ -114,3 +114,19 @@ document.querySelectorAll('[data-gallery]').forEach((gallery) => {
     openDialog(lightbox);
   }));
 });
+
+document.querySelectorAll('[data-photo-grid]').forEach((grid) => {
+  const figures = [...grid.querySelectorAll('figure')];
+  const buttons = grid.closest('section').querySelectorAll('[data-photo-filter]');
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    buttons.forEach((item) => item.classList.toggle('active', item === button));
+    const type = button.dataset.photoFilter;
+    figures.forEach((figure) => { figure.hidden = type !== 'all' && !figure.dataset.type.split(' ').includes(type); });
+  }));
+  figures.forEach((figure) => figure.querySelector('img').addEventListener('click', () => {
+    const image = figure.querySelector('img');
+    lightboxImages = figures.filter((item) => !item.hidden).map((item) => item.querySelector('img'));
+    showLightbox(lightboxImages.indexOf(image));
+    openDialog(lightbox);
+  }));
+});
